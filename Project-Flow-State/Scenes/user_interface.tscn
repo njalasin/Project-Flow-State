@@ -15,6 +15,6 @@ grow_vertical = 2
 [node name="ReticleDraw" type="Control" parent="Reticle" unique_id=1945001833]
 layout_mode = 2
 script = ExtResource("1_7dkfn")
-radius = 20.0
+radius = 10.0
 gap_angle = 30.0
-segments = 1
+segments = 2
