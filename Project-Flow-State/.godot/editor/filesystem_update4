@@ -1,0 +1,10 @@
+res://Scenes/player.tscn
+res://Assets/textures/Tileset/scifi_floor.tres
+res://Shaders/SkyShader.gdshader
+res://Shaders/stylized.gdshader
+res://Scenes/beat_master.tscn
+res://Assets/scripts/weapons/rhythm_reticle.gd
+res://Scenes/user_interface.tscn
+res://Scenes/main_scene.tscn
+res://Assets/scripts/player/mouse_capture.gd
+res://Assets/scripts/system/beat_master.gd

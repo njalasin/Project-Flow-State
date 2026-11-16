@@ -1,0 +1,10 @@
+FuncGodotFGDModelPointClass
+Weapon
+Resource
+FuncGodotFGDPointClass
+FuncGodotFGDSolidClass
+StandardMaterial3D
+FuncGodotMapSettings
+FuncGodotFGDFile
+TrenchBroomGameConfig
+FuncGodotLocalConfig
