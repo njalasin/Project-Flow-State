@@ -63,7 +63,6 @@ offset_right = 387.0
 offset_bottom = 650.0
 grow_horizontal = 1
 grow_vertical = 1
-enabled = false
 initial_node_to_watch = NodePath("../StateChart")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=730602495]
@@ -107,6 +106,7 @@ script = ExtResource("4_4w6w0")
 
 [node name="MouseCapture" type="Node" parent="Components" unique_id=943322799]
 script = ExtResource("6_15m08")
+mouse_sensitivity = 0.006
 
 [node name="StepHandler" type="Node" parent="Components" unique_id=603106604 node_paths=PackedStringArray("player_controller")]
 script = ExtResource("7_umkhq")
@@ -169,9 +169,9 @@ to = NodePath("../Sprinting")
 event = &"onSprinting"
 delay_in_seconds = "0.0"
 
-[node name="OnAirborne" type="Node" parent="StateChart/Root/Movement/Grounded/Moving" unique_id=1772035385]
+[node name="OnAirborne" type="Node" parent="StateChart/Root/Movement/Grounded" unique_id=1772035385]
 script = ExtResource("8_6wvqr")
-to = NodePath("../../../Airborne")
+to = NodePath("../../Airborne")
 event = &"onAirborne"
 delay_in_seconds = "0.0"
 
@@ -185,10 +185,10 @@ script = ExtResource("7_na1oa")
 [node name="Falling" type="Node" parent="StateChart/Root/Movement/Airborne" unique_id=1777332295]
 script = ExtResource("7_na1oa")
 
-[node name="OnGrounded" type="Node" parent="StateChart/Root/Movement/Airborne" unique_id=242692367]
+[node name="OnIdle" type="Node" parent="StateChart/Root/Movement/Airborne" unique_id=242692367]
 script = ExtResource("8_6wvqr")
-to = NodePath("../../Grounded")
-event = &"onGrounded"
+to = NodePath("../../Grounded/Idle")
+event = &"onIdle"
 delay_in_seconds = "0.0"
 
 [node name="Posture" type="Node" parent="StateChart/Root" unique_id=2068162069]
@@ -298,6 +298,7 @@ script = ExtResource("27_ypfnu")
 
 [connection signal="state_physics_processing" from="StateChart/Root/Movement/Grounded" to="StateMachine/MovementState/GroundedState" method="_on_grounded_state_physics_processing"]
 [connection signal="state_processing" from="StateChart/Root/Movement/Grounded/Idle" to="StateMachine/MovementState/GroundedState/IdleState" method="_on_idle_state_processing"]
+[connection signal="state_entered" from="StateChart/Root/Movement/Grounded/Moving" to="StateMachine/MovementState/GroundedState/MovingState" method="_on_moving_state_entered"]
 [connection signal="state_physics_processing" from="StateChart/Root/Movement/Grounded/Moving" to="StateMachine/MovementState/GroundedState/MovingState" method="_on_moving_state_physics_processing"]
 [connection signal="state_entered" from="StateChart/Root/Movement/Grounded/Moving/Walking" to="StateMachine/MovementState/GroundedState/MovingState/WalkingState" method="_on_walking_state_entered"]
 [connection signal="state_processing" from="StateChart/Root/Movement/Grounded/Moving/Walking" to="StateMachine/MovementState/GroundedState/MovingState/WalkingState" method="_on_walking_state_processing"]

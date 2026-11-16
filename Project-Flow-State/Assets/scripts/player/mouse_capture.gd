@@ -12,6 +12,14 @@ var _mouse_input : Vector2
 func _ready() -> void: # Called once on the root nodes instantiation
 	Input.mouse_mode = current_mouse_mode
 func _unhandled_input(event : InputEvent) -> void: # Automatically triggers when an "unhandled" input occurs
+	# Toggle mouse capture with the built-in "free_mouse" action (~ by default)
+	if event.is_action_pressed("free_mouse"):
+		if Input.mouse_mode == Input.MOUSE_MODE_CAPTURED:
+			Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
+		else:
+			Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
+		return
+	
 	_capture_mouse = event is InputEventMouseMotion and Input.mouse_mode == Input.MOUSE_MODE_CAPTURED # This checks if mouse has moved, and if our event is of mode MOUSE_MODE_CAPTURED allowing for use of menus/UI
 	if _capture_mouse:
 		_mouse_input.x += -event.relative.x * mouse_sensitivity

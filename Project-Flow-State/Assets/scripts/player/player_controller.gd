@@ -36,34 +36,28 @@ extends PlayerController
 @export var canRespawn : bool = true
 
 # Private variables
-var speed : float = 0.0
+var _speed : float = 0.0
 var _movement_velocity : Vector3 = Vector3.ZERO
-var sprint_modifier : float = 0.0
-var crouch_modifier : float = 0.0
+var _sprint_modifier : float = 0.0
+var _crouch_modifier : float = 0.0
 var _input_dir : Vector2 = Vector2.ZERO
-var current_fall_velocity : float
-var previous_velocity : Vector3
+var _current_fall_velocity : float
+var _previous_velocity : Vector3
 
 func _ready() -> void: # This function is called when the object this script is attached to is instantiated during play
 	# set _speed to the default
-	speed = default_speed
-
-func _process(_delta) -> void: # This function will handle all possible inputs (see project input map settings) and make them do something
-	pass
-
-func _input(event) -> void:
-	pass
-
+	_speed = default_speed
+	_sprint_modifier = sprint_speed
+	
 func _physics_process(delta) -> void: # This function is called every frame
 	do_movement()
 	if not is_on_floor():
 		velocity += get_gravity() * delta
-	previous_velocity = velocity
+	_previous_velocity = velocity
 	move_and_slide()
 	step_handler.handle_step_climbing()
 	# Ensure the shapecast updates its collision info
 	crouch_check.force_shapecast_update() 
-
 	if crouch_check.is_colliding():
 		for i in range(crouch_check.get_collision_count()):
 			var collision_object = crouch_check.get_collider(i)
@@ -78,14 +72,14 @@ func update_rotation(rotation_input) -> void:
 	global_transform.basis = Basis.from_euler(rotation_input)
 
 func do_movement() -> void: # Get the input direction and handle the movement/deceleration.
-	var speed_modifier = sprint_modifier + crouch_modifier
-	speed = default_speed + speed_modifier
+	var _speed_modifier = _sprint_modifier + _crouch_modifier
+	_speed = default_speed + _speed_modifier
 	# Get the input direction and handle the movement/deceleration.
 	_input_dir = Input.get_vector("move_left", "move_right", "move_forward", "move_back")
 	var current_velocity = Vector2(_movement_velocity.x, _movement_velocity.z)
 	var direction = (transform.basis * Vector3(_input_dir.x, 0, _input_dir.y)).normalized()
 	if direction:
-		current_velocity = lerp(current_velocity, Vector2(direction.x, direction.z) * speed, acceleration)
+		current_velocity = lerp(current_velocity, Vector2(direction.x, direction.z) * _speed, acceleration)
 	else:
 		current_velocity = current_velocity.move_toward(Vector2.ZERO, deceleration)
 	_movement_velocity = Vector3(current_velocity.x, velocity.y, current_velocity.y)
@@ -96,30 +90,30 @@ func get_input_direction() -> Vector2:
 
 # STATES
 func crouch() -> void: # Plays "animation" for crouching when called
-	crouch_modifier = crouch_speed
+	_crouch_modifier = crouch_speed
 	standing_collision.disabled = true
 	crouching_collision.disabled = false
 
 func stand() -> void: # Plays "animation" for standing when called
-	crouch_modifier = 0.0
+	_crouch_modifier = 0.0
 	standing_collision.disabled = false
 	crouching_collision.disabled = true
 
 func sprint() -> void: # Modify speed by sprint_speed
-	sprint_modifier = sprint_speed
+	_sprint_modifier = sprint_speed
 
 func walk() -> void:
-	sprint_modifier = 0.0 # Set speed back to default
+	_sprint_modifier = 0.0 # Set speed back to default
 
 func jump() -> void: # Handle jump.
 	velocity.y += jump_velocity
 
 func check_fall_speed() -> bool:
-	if current_fall_velocity < fall_velocity_threshold:
-		current_fall_velocity = 0.0
+	if _current_fall_velocity < fall_velocity_threshold:
+		_current_fall_velocity = 0.0
 		return true
 	else:
-		current_fall_velocity = 0.0
+		_current_fall_velocity = 0.0
 		return false
 
 # DAMAGE AND COLLISION
