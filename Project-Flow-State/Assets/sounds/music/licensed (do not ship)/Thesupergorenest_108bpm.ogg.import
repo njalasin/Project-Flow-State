@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://buy7svaakg42j"
+path="res://.godot/imported/Thesupergorenest_108bpm.ogg-3583479cf9b1f3778b3a198b91858e2b.oggvorbisstr"
+
+[deps]
+
+source_file="res://Assets/sounds/music/licensed (do not ship)/Thesupergorenest_108bpm.ogg"
+dest_files=["res://.godot/imported/Thesupergorenest_108bpm.ogg-3583479cf9b1f3778b3a198b91858e2b.oggvorbisstr"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

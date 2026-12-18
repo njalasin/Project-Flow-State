@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://c35hgxfmybqon"
+path="res://.godot/imported/Lightvelocity_132bpm.ogg-817a70a5838158e18c9b57d2f4f70d52.oggvorbisstr"
+
+[deps]
+
+source_file="res://Assets/sounds/music/licensed (do not ship)/Lightvelocity_132bpm.ogg"
+dest_files=["res://.godot/imported/Lightvelocity_132bpm.ogg-817a70a5838158e18c9b57d2f4f70d52.oggvorbisstr"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

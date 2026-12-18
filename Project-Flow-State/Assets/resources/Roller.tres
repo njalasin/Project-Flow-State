@@ -1,0 +1,12 @@
+[gd_resource type="ShaderMaterial" format=3 uid="uid://dqwquoa5bimb3"]
+
+[ext_resource type="Shader" uid="uid://bidlsnobm1742" path="res://Assets/shaders/fresnel.gdshader" id="1_3cdpc"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_3cdpc"]
+render_priority = 0
+shader = ExtResource("1_3cdpc")
+
+[resource]
+render_priority = 0
+next_pass = SubResource("ShaderMaterial_3cdpc")
+shader = ExtResource("1_3cdpc")

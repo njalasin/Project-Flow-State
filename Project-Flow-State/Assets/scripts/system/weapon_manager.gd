@@ -14,6 +14,13 @@ var max_ammo: int = 0
 
 func _ready() -> void:
 	add_to_group("weapon_manager")
+	
+	# Treat the exported resources as templates and work on runtime copies
+	var runtime_weapons: Dictionary[int, WeaponData] = {}
+	for slot in weapons:
+		runtime_weapons[slot] = weapons[slot].duplicate()
+	weapons = runtime_weapons
+	
 	# Add weapon input actions. This could be done manually in project settings but this is faster
 	for i in range(1, 10):
 		var action_name = "weapon_" + str(i)
@@ -45,7 +52,7 @@ func use_ammo(slot: int , amount: int = 1) -> void:
 
 func reload(slot: int) -> void:
 	if slot in weapons:
-		weapons[slot].ammo = max_ammo
+		weapons[slot].ammo = weapons[slot].max_ammo
 
 func get_current_ammo() -> int:
 		return weapons[current_slot].ammo
@@ -61,3 +68,10 @@ func unlock_weapon(slot: int, weapon: Weapon) -> void:
 	weapons[slot].weapon = weapon
 	weapons[slot].unlocked = true
 	weapons[slot].ammo = weapons[slot].max_ammo
+
+func _enter_tree() -> void:
+	Managers.weapon_manager = self
+
+func _exit_tree() -> void:
+	if Managers.weapon_manager == self:
+		Managers.weapon_manager = null

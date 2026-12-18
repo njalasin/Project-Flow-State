@@ -1,37 +1,92 @@
 [gd_scene format=3 uid="uid://cv5smctfidvwg"]
 
 [ext_resource type="Script" uid="uid://bhdijrxxscgxc" path="res://Assets/scripts/enemy/enemy_step_handler.gd" id="1_1e0an"]
-[ext_resource type="Script" uid="uid://ckppfpigf38kd" path="res://Assets/scripts/enemy/enemy_controller.gd" id="1_73gwc"]
+[ext_resource type="Script" uid="uid://dp65mmhna5lqg" path="res://Assets/scripts/enemy/enemy_roller.gd" id="1_73gwc"]
+[ext_resource type="Script" uid="uid://bdnlglxphmxc" path="res://Assets/scripts/components/health_component.gd" id="3_c4dn0"]
+[ext_resource type="Script" uid="uid://couw105c3bde4" path="res://addons/godot_state_charts/state_chart.gd" id="4_cu6ug"]
+[ext_resource type="Shader" uid="uid://bidlsnobm1742" path="res://Assets/shaders/fresnel.gdshader" id="4_qj7a7"]
+[ext_resource type="Script" uid="uid://jk2jm1g6q853" path="res://addons/godot_state_charts/compound_state.gd" id="5_e2hb4"]
+[ext_resource type="Script" uid="uid://cytafq8i1y8qm" path="res://addons/godot_state_charts/atomic_state.gd" id="6_hqj7b"]
+[ext_resource type="Script" uid="uid://cf1nsco3w0mf6" path="res://addons/godot_state_charts/transition.gd" id="7_1ytjp"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_hqj7b"]
+render_priority = 0
+shader = ExtResource("4_qj7a7")
 
 [sub_resource type="SphereMesh" id="SphereMesh_xbixr"]
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_d5jq7"]
-albedo_color = Color(0.223103, 0.223103, 0.223103, 1)
-metallic = 0.3
+material = SubResource("ShaderMaterial_hqj7b")
 
 [sub_resource type="SphereShape3D" id="SphereShape3D_kfrn7"]
 
-[node name="Roller" type="CharacterBody3D" unique_id=825651759 node_paths=PackedStringArray("enemy_step_handler", "standing_collision") groups=["enemy"]]
+[sub_resource type="SphereShape3D" id="SphereShape3D_cu6ug"]
+radius = 10.0
+
+[node name="Roller" type="CharacterBody3D" unique_id=825651759 groups=["enemy"]]
 collision_layer = 8
 collision_mask = 15
 script = ExtResource("1_73gwc")
-enemy_step_handler = NodePath("Components/EnemyStepHandler")
-standing_collision = NodePath("CollisionShape3D")
+follow_speed = 60.0
+acceleration = 30.0
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1603965115]
+layers = 3
 mesh = SubResource("SphereMesh_xbixr")
-surface_material_override/0 = SubResource("StandardMaterial3D_d5jq7")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=160176609]
+visible = false
 shape = SubResource("SphereShape3D_kfrn7")
 
-[node name="NavigationAgent3D" type="NavigationAgent3D" parent="." unique_id=1281207749]
-navigation_layers = 2
-
-[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1611233060]
+[node name="NavigationAgent3D" type="NavigationAgent3D" parent="." unique_id=878074628]
+target_desired_distance = 1.6
+avoidance_enabled = true
 
 [node name="Components" type="Node" parent="." unique_id=1817577076]
 
-[node name="EnemyStepHandler" type="Node" parent="Components" unique_id=1594511660 node_paths=PackedStringArray("enemy_controller")]
+[node name="EnemyStepHandler" type="Node" parent="Components" unique_id=1594511660]
 script = ExtResource("1_1e0an")
-enemy_controller = NodePath("../..")
+
+[node name="HealthComponent" type="Node" parent="." unique_id=1606964618]
+script = ExtResource("3_c4dn0")
+max_health = 25.0
+metadata/_custom_type_script = "uid://bdnlglxphmxc"
+
+[node name="StateChart" type="Node" parent="." unique_id=890887203]
+script = ExtResource("4_cu6ug")
+metadata/_custom_type_script = "uid://couw105c3bde4"
+
+[node name="Root" type="Node" parent="StateChart" unique_id=242261221]
+script = ExtResource("5_e2hb4")
+initial_state = NodePath("IdleState")
+metadata/_custom_type_script = "uid://jk2jm1g6q853"
+
+[node name="IdleState" type="Node" parent="StateChart/Root" unique_id=2061408365]
+script = ExtResource("6_hqj7b")
+metadata/_custom_type_script = "uid://cytafq8i1y8qm"
+
+[node name="FollowState" type="Node" parent="StateChart/Root" unique_id=1622514127]
+script = ExtResource("6_hqj7b")
+metadata/_custom_type_script = "uid://cytafq8i1y8qm"
+
+[node name="ToIdle" type="Node" parent="StateChart/Root" unique_id=323726653]
+script = ExtResource("7_1ytjp")
+to = NodePath("../IdleState")
+event = &"toIdle"
+delay_in_seconds = "0.0"
+
+[node name="ToFollow" type="Node" parent="StateChart/Root" unique_id=406591264]
+script = ExtResource("7_1ytjp")
+to = NodePath("../FollowState")
+event = &"toFollow"
+delay_in_seconds = "0.0"
+
+[node name="DetectionArea" type="Area3D" parent="." unique_id=855683429]
+collision_layer = 0
+collision_mask = 2
+monitorable = false
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="DetectionArea" unique_id=406094596]
+shape = SubResource("SphereShape3D_cu6ug")
+
+[connection signal="died" from="HealthComponent" to="." method="_on_health_component_died"]
+[connection signal="state_physics_processing" from="StateChart/Root/FollowState" to="." method="_on_follow_state_physics_processing"]
+[connection signal="body_entered" from="DetectionArea" to="." method="_on_detection_area_body_entered"]
