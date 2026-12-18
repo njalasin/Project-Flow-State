@@ -11,7 +11,7 @@ class_name BeatMaster extends Node
 
 @export_dir var songFolder: String = "res://Assets/sounds/music/licensed (do not ship)/"
 @export var bpm: float = 120.0   # Fallback BPM if a song isn't listed below
-@export var songBpms: Dictionary = {}  # e.g. { "track1.ogg": 128.0, "track2.mp3": 140.0 }
+@export var songBpms: Dictionary = {}  # e.x. "track1.ogg": 128.0, "track2.mp3": 140.0
 @export var beatWindow: float
 @export var debug : bool = false
 

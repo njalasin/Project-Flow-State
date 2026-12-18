@@ -1,7 +1,6 @@
 [gd_scene format=3 uid="uid://c4l7k1b8c4gai"]
 
 [ext_resource type="Script" uid="uid://6ecxlxe185we" path="res://Assets/scripts/system/game_manager.gd" id="1_ase3e"]
-[ext_resource type="Script" uid="uid://dp52y0kdbuj6g" path="res://Assets/scripts/environment/main_scene.gd" id="1_m1efj"]
 [ext_resource type="Script" uid="uid://c6pspixe41ebj" path="res://Assets/scripts/system/weapon_manager.gd" id="2_jv6wh"]
 [ext_resource type="PackedScene" uid="uid://bkd8qn5xwd64" path="res://Scenes/grunt.tscn" id="2_m1efj"]
 [ext_resource type="Script" uid="uid://c2ksc6v681als" path="res://Assets/scripts/weapons/weapon_data.gd" id="3_iacmt"]
@@ -10,15 +9,15 @@
 [ext_resource type="PackedScene" uid="uid://c6x1jxr7cx4a8" path="res://Scenes/player.tscn" id="7_maf8m"]
 [ext_resource type="PackedScene" uid="uid://du8brjhfanrxf" path="res://Scenes/beat_master.tscn" id="8_huasi"]
 [ext_resource type="PackedScene" uid="uid://cr5yac5muud8x" path="res://Levels/game.tscn" id="8_mai8y"]
+[ext_resource type="PackedScene" uid="uid://cv5smctfidvwg" path="res://Scenes/roller.tscn" id="11_76v2p"]
 
 [node name="MainScene" type="Node" unique_id=1665874254]
-script = ExtResource("1_m1efj")
-enemyToSpawn = ExtResource("2_m1efj")
 
 [node name="Managers" type="Node" parent="." unique_id=2116577671]
 
 [node name="GameManager" type="Node" parent="Managers" unique_id=737842456]
 script = ExtResource("1_ase3e")
+enemyToSpawn = ExtResource("11_76v2p")
 
 [node name="WeaponManager" type="Node" parent="Managers" unique_id=114828769 node_paths=PackedStringArray("player")]
 script = ExtResource("2_jv6wh")
@@ -53,3 +52,6 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.4598782, 0)
 
 [node name="Grunt" parent="CurrentLevel" unique_id=1268349543 instance=ExtResource("2_m1efj")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.49556005, -31.433975)
+
+[node name="Roller" parent="CurrentLevel" unique_id=825651759 instance=ExtResource("11_76v2p")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.0553274, 0.3745389, -18.04301)
