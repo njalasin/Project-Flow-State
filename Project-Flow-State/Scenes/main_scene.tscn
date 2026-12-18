@@ -18,6 +18,7 @@
 [node name="GameManager" type="Node" parent="Managers" unique_id=737842456]
 script = ExtResource("1_ase3e")
 enemyToSpawn = ExtResource("11_76v2p")
+enemyToSpawn2 = ExtResource("2_m1efj")
 
 [node name="WeaponManager" type="Node" parent="Managers" unique_id=114828769 node_paths=PackedStringArray("player")]
 script = ExtResource("2_jv6wh")
@@ -51,7 +52,7 @@ beatWindow = 0.05
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.4598782, 0)
 
 [node name="Grunt" parent="CurrentLevel" unique_id=1268349543 instance=ExtResource("2_m1efj")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.49556005, -31.433975)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.49556005, -19.27644)
 
 [node name="Roller" parent="CurrentLevel" unique_id=825651759 instance=ExtResource("11_76v2p")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.0553274, 0.3745389, -18.04301)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -24.647835, 3.5154614, -18.406366)

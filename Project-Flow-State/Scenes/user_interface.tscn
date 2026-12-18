@@ -18,3 +18,16 @@ script = ExtResource("1_7dkfn")
 radius = 10.0
 gap_angle = 30.0
 segments = 2
+
+[node name="Tutorial" type="Label" parent="." unique_id=838485069]
+offset_left = 2.0
+offset_top = 46.0
+offset_right = 260.0
+offset_bottom = 173.0
+text = "Press WASD to move
+Hold \"Shift\" to sprint
+Press \"CTRL\" to crouch
+Press \"Space\" to jump
+Press \"R\" to reload
+Press \"F\" to spawn more enemies
+Press \"1-9\" to cycle through weapons"
