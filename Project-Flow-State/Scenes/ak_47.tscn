@@ -1,0 +1,48 @@
+[gd_scene format=3 uid="uid://bnjn6pf84rft4"]
+
+[ext_resource type="PackedScene" uid="uid://cb6w56tiropl7" path="res://addons/Styloo Guns Asset Pack GLTF FBX V1.1/Normal version Color and NormalMap/GLB/ak47.glb" id="1_i1e3x"]
+[ext_resource type="Shader" uid="uid://dcchq62o20b5c" path="res://Assets/shaders/outline.gdshader" id="2_qq23k"]
+[ext_resource type="Shader" uid="uid://bftwwdvn0os61" path="res://Assets/shaders/grunt_fresnel.gdshader" id="3_qq23k"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_mp3d5"]
+render_priority = 0
+shader = ExtResource("2_qq23k")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_1c0ar"]
+render_priority = 0
+shader = ExtResource("3_qq23k")
+shader_parameter/base_color = Color(0, 0, 0, 1)
+shader_parameter/rim_color = Color(0.2, 0.85, 1, 1)
+shader_parameter/fresnel_power = 3.0
+shader_parameter/rim_intensity = 1.0
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_ntu3f"]
+render_priority = 0
+shader = ExtResource("3_qq23k")
+shader_parameter/base_color = Color(0, 0, 0, 1)
+shader_parameter/rim_color = Color(0.2, 0.85, 1, 1)
+shader_parameter/fresnel_power = 3.0
+shader_parameter/rim_intensity = 1.0
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_uxhtx"]
+render_priority = 0
+shader = ExtResource("3_qq23k")
+shader_parameter/base_color = Color(0, 0, 0, 1)
+shader_parameter/rim_color = Color(0.2, 0.85, 1, 1)
+shader_parameter/fresnel_power = 3.0
+shader_parameter/rim_intensity = 1.0
+
+[node name="ak47" unique_id=776908864 instance=ExtResource("1_i1e3x")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0, 0, 0)
+
+[node name="ak47" parent="." index="0" unique_id=1566407376]
+surface_material_override/0 = SubResource("ShaderMaterial_mp3d5")
+
+[node name="akderriere_low" parent="ak47" index="0" unique_id=1625197308]
+surface_material_override/0 = SubResource("ShaderMaterial_1c0ar")
+
+[node name="akmagazine_low" parent="ak47" index="1" unique_id=1545252577]
+surface_material_override/0 = SubResource("ShaderMaterial_ntu3f")
+
+[node name="aktrigger_low" parent="ak47" index="2" unique_id=1744661987]
+surface_material_override/0 = SubResource("ShaderMaterial_uxhtx")
