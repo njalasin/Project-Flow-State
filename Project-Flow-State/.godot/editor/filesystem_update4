@@ -1,8 +1,13 @@
-res://Levels/game.tscn
+res://Assets/shaders/grunt_fresnel.gdshader
 res://Assets/textures/Tileset/scifi_floor.tres
-res://Assets/shaders/fresnel.gdshader
+res://Assets/shaders/roller_fresnel.gdshader
 res://Assets/shaders/main.gdshader
 res://Assets/shaders/outline.gdshader
 res://Assets/shaders/stylized.gdshader
 res://Assets/shaders/water.gdshader
 res://Assets/shaders/water_toon.gdshader
+res://Scenes/main_scene.tscn
+res://Assets/weapons/resources/rifle.tres
+res://Scenes/ak_47.tscn
+res://Scenes/beat_master.tscn
+res://Assets/scripts/system/beat_master.gd

@@ -1,13 +1,16 @@
 shader_type spatial;
-render_mode cull_front, unshaded;
+varying float var_arr[3];
 
-uniform vec3 color : source_color = vec3(0,0.9,0.9);
-uniform float thickness : hint_range(0.0, 1.0, 0.01) = 0.05;
-
-void vertex() {
-	VERTEX += thickness*NORMAL;
+vec3 fresnel_glow(float amount, float intensity, vec3 color, vec3 normal, vec3 view)
+{
+	return pow((1.0 - dot(normalize(normal), normalize(view))), amount) * color * intensity;
 }
 
-void fragment() {
-	ALBEDO = color;
+void fragment()
+{
+	vec3 base_color = vec3(0.0, 0.0, 0.0); // RGB
+	vec3 fresnel_color = vec3(0.0, 0.9, 0.9); // RGB
+	vec3 fresnel = fresnel_glow(5.0, 4.0, fresnel_color, NORMAL, VIEW);
+	ALBEDO = base_color + fresnel;
+	ALPHA = 1.0;
 }

@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://dfyxwwdwmehb"
+path="res://.godot/imported/Stainedbrutalcalamity_90bpm.ogg-6f83888b6dea02a78fbf3ecf9e2cb858.oggvorbisstr"
+
+[deps]
+
+source_file="res://Assets/sounds/music/licensed (do not ship)/Stainedbrutalcalamity_90bpm.ogg"
+dest_files=["res://.godot/imported/Stainedbrutalcalamity_90bpm.ogg-6f83888b6dea02a78fbf3ecf9e2cb858.oggvorbisstr"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

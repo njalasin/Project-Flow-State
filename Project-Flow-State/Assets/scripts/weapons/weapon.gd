@@ -8,6 +8,7 @@ class_name Weapon extends Resource
 
 @export var weapon_name : String = "Rifle"
 @export var damage : float = 25.0
+@export var crit_damage : float = 50.0
 @export var fire_rate : float = 2.0
 @export var is_automatic : bool = false
 @export var range : float = 25.0

@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://d0u1auwt5q70k"
+path="res://.godot/imported/Counterattack_90bpm.ogg-3c790a30d1d8eeabb999b46dc57ee375.oggvorbisstr"
+
+[deps]
+
+source_file="res://Assets/sounds/music/licensed (do not ship)/Counterattack_90bpm.ogg"
+dest_files=["res://.godot/imported/Counterattack_90bpm.ogg-3c790a30d1d8eeabb999b46dc57ee375.oggvorbisstr"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

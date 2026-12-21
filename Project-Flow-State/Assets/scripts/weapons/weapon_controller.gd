@@ -122,7 +122,7 @@ func _spawn_projectile() -> void:
 	var velocity = direction * current_weapon.projectile_speed
 	projectile.look_at(projectile.global_position + direction, Vector3.UP)
 	# Setup the projectile
-	projectile.setup(velocity, current_weapon.damage)
+	projectile.setup(velocity, current_weapon.damage, current_weapon.crit_damage)
 
 func switch_weapon(weapon_data: WeaponData) -> void:
 	current_weapon = weapon_data.weapon

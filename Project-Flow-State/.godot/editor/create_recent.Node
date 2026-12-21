@@ -1,10 +1,10 @@
+CollisionShape3D
 Label
 Node
 CanvasLayer
 Timer
 CSGBox3D
 AnimationTree
-CollisionShape3D
 Area3D
 AtomicState
 CompoundState

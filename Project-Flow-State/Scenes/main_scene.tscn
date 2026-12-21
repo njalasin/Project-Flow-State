@@ -29,19 +29,6 @@ weapons = Dictionary[int, ExtResource("3_iacmt")]({
 player = NodePath("../../CurrentLevel/Player")
 
 [node name="BeatMaster" parent="Managers" unique_id=957818401 instance=ExtResource("8_huasi")]
-songBpms = {
-"Battle!!_91bpm.ogg": 91.0,
-"Breakthetargets_146bpm.ogg": 146.0,
-"Counterattack_90bpm.ogg": 90.0,
-"Crossingswords_140bpm.ogg": 140.0,
-"Cultistbase_167bpm.ogg": 167.0,
-"Lightvelocity_132bpm.ogg": 132.0,
-"Meathook_163bpm.ogg": 163.0,
-"Penny_168bpm.ogg": 168.0,
-"Stainedbrutalcalamity_90bpm.ogg": 90.0,
-"Thecybergrind_190bpm.ogg": 190.0,
-"Thesupergorenest_108bpm.ogg": 108.0
-}
 beatWindow = 0.05
 
 [node name="CurrentLevel" type="Node3D" parent="." unique_id=1580375610]

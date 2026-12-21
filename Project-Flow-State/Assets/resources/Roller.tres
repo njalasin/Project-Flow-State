@@ -1,6 +1,6 @@
 [gd_resource type="ShaderMaterial" format=3 uid="uid://dqwquoa5bimb3"]
 
-[ext_resource type="Shader" uid="uid://bidlsnobm1742" path="res://Assets/shaders/fresnel.gdshader" id="1_3cdpc"]
+[ext_resource type="Shader" uid="uid://bidlsnobm1742" path="res://Assets/shaders/roller_fresnel.gdshader" id="1_3cdpc"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_3cdpc"]
 render_priority = 0

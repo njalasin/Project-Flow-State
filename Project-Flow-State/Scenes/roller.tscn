@@ -4,7 +4,7 @@
 [ext_resource type="Script" uid="uid://dp65mmhna5lqg" path="res://Assets/scripts/enemy/enemy_roller.gd" id="1_73gwc"]
 [ext_resource type="Script" uid="uid://bdnlglxphmxc" path="res://Assets/scripts/components/health_component.gd" id="3_c4dn0"]
 [ext_resource type="Script" uid="uid://couw105c3bde4" path="res://addons/godot_state_charts/state_chart.gd" id="4_cu6ug"]
-[ext_resource type="Shader" uid="uid://bidlsnobm1742" path="res://Assets/shaders/fresnel.gdshader" id="4_qj7a7"]
+[ext_resource type="Shader" uid="uid://bidlsnobm1742" path="res://Assets/shaders/roller_fresnel.gdshader" id="4_qj7a7"]
 [ext_resource type="Script" uid="uid://jk2jm1g6q853" path="res://addons/godot_state_charts/compound_state.gd" id="5_e2hb4"]
 [ext_resource type="Script" uid="uid://cytafq8i1y8qm" path="res://addons/godot_state_charts/atomic_state.gd" id="6_hqj7b"]
 [ext_resource type="Script" uid="uid://cf1nsco3w0mf6" path="res://addons/godot_state_charts/transition.gd" id="7_1ytjp"]
@@ -32,7 +32,7 @@ acceleration = 100.0
 layers = 3
 mesh = SubResource("SphereMesh_xbixr")
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=160176609]
+[node name="Body Collider" type="CollisionShape3D" parent="." unique_id=160176609]
 visible = false
 shape = SubResource("SphereShape3D_kfrn7")
 
