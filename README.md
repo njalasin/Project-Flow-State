@@ -20,12 +20,13 @@ Key systems: finite state machines for character/enemy behavior, custom shader w
 Install Godot (version 4.8 as of most recent commit) \
 Clone the repo: \
 git clone https://github.com/njalasin/Project-Flow-State.git \
-Open the Project-Flow-State folder in the Godot editor and press Run \
+Open the Project-Flow-State folder in the Godot editor and press Run (Top-right of window or F5) \
 OR
 Install Godot (version 4.8 as of most recent commit) \
 Download the zip from this repo \
 Select import on the godot start up menu \
-Import this repo as a zip
+Import this repo as a zip \
+Press Run (Top-right of window or F5)
 
 # Roadmap
 Finalize core beat-detection and timing system \
