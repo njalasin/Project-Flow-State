@@ -1,0 +1,23 @@
+[gd_scene format=3 uid="uid://du8brjhfanrxf"]
+
+[ext_resource type="Script" uid="uid://cl3l0fkonlksy" path="res://Assets/scripts/system/beat_master.gd" id="1_77sp2"]
+
+[node name="BeatMaster" type="Node" unique_id=957818401]
+script = ExtResource("1_77sp2")
+beatWindow = 0.12
+debug = true
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=1339180920]
+volume_db = -30.0
+
+[node name="StartBuffer" type="Timer" parent="." unique_id=1204011873]
+one_shot = true
+autostart = true
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1502530449]
+
+[node name="DebugLabel" type="Label" parent="CanvasLayer" unique_id=1250362496]
+offset_right = 40.0
+offset_bottom = 23.0
+
+[connection signal="timeout" from="StartBuffer" to="." method="_on_start_buffer_timeout"]

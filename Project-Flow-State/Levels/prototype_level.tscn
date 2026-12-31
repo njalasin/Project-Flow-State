@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://c1qoup72pqbbk"]
 
-[ext_resource type="PackedScene" uid="uid://c6x1jxr7cx4a8" path="res://Scenes/player.tscn" id="1_iac22"]
+[ext_resource type="PackedScene" uid="uid://c6x1jxr7cx4a8" path="res://Scenes/Entities/player.tscn" id="1_iac22"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_t8xkh"]
 albedo_color = Color(0.252028, 0.252028, 0.252028, 1)

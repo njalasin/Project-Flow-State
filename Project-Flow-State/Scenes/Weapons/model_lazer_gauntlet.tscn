@@ -1,0 +1,67 @@
+[gd_scene format=3 uid="uid://hnqxhhqhotn3"]
+
+[ext_resource type="PackedScene" uid="uid://d1uo63ak32y2" path="res://Assets/models/weapons/Lazer_Gauntlet.glb" id="1_x8iug"]
+[ext_resource type="AnimationLibrary" uid="uid://bubxxu3w428ch" path="res://Assets/models/weapons/AL_Lazer_Gauntlet.glb" id="2_epw2c"]
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_epw2c"]
+
+[sub_resource type="AnimationNodeAdd2" id="AnimationNodeAdd2_epw2c"]
+
+[sub_resource type="AnimationNodeAdd2" id="AnimationNodeAdd2_yl32t"]
+
+[sub_resource type="AnimationNodeAdd2" id="AnimationNodeAdd2_1qcpf"]
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_ksivx"]
+animation = &"AL_Lazer_Gauntlet/Ring1Action"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_jwndd"]
+animation = &"AL_Lazer_Gauntlet/Ring2Action"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_wmg4i"]
+animation = &"AL_Lazer_Gauntlet/TipAction"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_ansy0"]
+animation = &"AL_Lazer_Gauntlet/BottomAction"
+
+[sub_resource type="AnimationNodeBlendTree" id="AnimationNodeBlendTree_7lwn7"]
+graph_offset = Vector2(-676.8207, -31.11966)
+nodes/Add2/node = SubResource("AnimationNodeAdd2_1qcpf")
+nodes/Add2/position = Vector2(-340, -20)
+"nodes/Add2 2/node" = SubResource("AnimationNodeAdd2_epw2c")
+"nodes/Add2 2/position" = Vector2(-120, -20)
+"nodes/Add2 3/node" = SubResource("AnimationNodeAdd2_yl32t")
+"nodes/Add2 3/position" = Vector2(120, -20)
+nodes/Animation/node = SubResource("AnimationNodeAnimation_ansy0")
+nodes/Animation/position = Vector2(-700, -60)
+"nodes/Animation 2/node" = SubResource("AnimationNodeAnimation_ksivx")
+"nodes/Animation 2/position" = Vector2(-700, 120)
+"nodes/Animation 3/node" = SubResource("AnimationNodeAnimation_jwndd")
+"nodes/Animation 3/position" = Vector2(-560, 300)
+"nodes/Animation 4/node" = SubResource("AnimationNodeAnimation_wmg4i")
+"nodes/Animation 4/position" = Vector2(-180, 300)
+node_connections = [&"output", 0, &"Add2 3", &"Add2", 0, &"Animation", &"Add2", 1, &"Animation 2", &"Add2 2", 0, &"Add2", &"Add2 2", 1, &"Animation 3", &"Add2 3", 0, &"Add2 2", &"Add2 3", 1, &"Animation 4"]
+
+[node name="Lazer_Gauntlet" unique_id=1774166217 instance=ExtResource("1_x8iug")]
+
+[node name="Ring1" parent="." index="1" unique_id=1627129012]
+transform = Transform3D(4.696112e-08, 1.5, 8.736236e-08, 0.9993089, -6.552177e-08, -0.0371726, -0.0371726, 1.3357146e-07, -0.9993089, 0.4985352, 0, 0)
+
+[node name="Tip" parent="." index="2" unique_id=2095563574]
+transform = Transform3D(0, 1.5, 0, -1, 0, 0, 0, 0, 1, 0.12545384, 0, 0)
+
+[node name="Ring2" parent="." index="3" unique_id=197378397]
+transform = Transform3D(2.0569395e-09, 1.5, -7.686123e-08, 0.87918997, -5.764592e-08, -0.47647136, -0.47647136, -9.989333e-08, -0.87918997, 0.2077558, 0, 0)
+
+[node name="Bottom" parent="." index="4" unique_id=585818839]
+transform = Transform3D(3.165981e-08, 1.5, -8.6588116e-08, 0.9904526, -6.494109e-08, -0.137854, -0.137854, -1.2209549e-07, -0.9904526, 0.5962177, 0, 0)
+
+[node name="AnimationPlayer" parent="." index="5" unique_id=1894158881]
+libraries/ = SubResource("AnimationLibrary_epw2c")
+libraries/AL_Lazer_Gauntlet = ExtResource("2_epw2c")
+
+[node name="AnimationTree" type="AnimationTree" parent="." index="6" unique_id=335528104]
+tree_root = SubResource("AnimationNodeBlendTree_7lwn7")
+anim_player = NodePath("../AnimationPlayer")
+parameters/Add2/add_amount = 1.0
+"parameters/Add2 2/add_amount" = 1.0
+"parameters/Add2 3/add_amount" = 1.0

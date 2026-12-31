@@ -1,0 +1,8 @@
+[gd_scene format=3 uid="uid://dge57hg82lnfg"]
+
+[ext_resource type="PackedScene" uid="uid://cblqs2asgnfnb" path="res://Assets/models/weapons/aurora_marksman_rifle.glb" id="1_x5m57"]
+
+[node name="basic_rifle" type="Node3D" unique_id=632409943]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0, 0, 0)
+
+[node name="aurora_marksman_rifle" parent="." unique_id=1167410650 instance=ExtResource("1_x5m57")]

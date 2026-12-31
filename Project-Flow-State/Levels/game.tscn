@@ -2,8 +2,8 @@
 
 [ext_resource type="Script" uid="uid://coi8bjc4w6gty" path="res://Assets/scripts/environment/level.gd" id="1_6isyr"]
 [ext_resource type="MeshLibrary" uid="uid://cseb4xl2ewtgf" path="res://Assets/textures/Tileset/scifi_floor.tres" id="2_5ubxa"]
-[ext_resource type="PackedScene" uid="uid://d13u8a0s44d1h" path="res://Scenes/user_interface.tscn" id="2_od8w3"]
-[ext_resource type="PackedScene" uid="uid://246di48c07xr" path="res://Scenes/laser_gauntlet_pickup.tscn" id="3_6isyr"]
+[ext_resource type="PackedScene" uid="uid://d13u8a0s44d1h" path="res://Scenes/System/user_interface.tscn" id="2_od8w3"]
+[ext_resource type="PackedScene" uid="uid://246di48c07xr" path="res://Scenes/Pickups/laser_gauntlet_pickup.tscn" id="3_6isyr"]
 [ext_resource type="PackedScene" uid="uid://bn36nq3cajjq6" path="res://Scenes/Geometry/Staircase_BlackGrid1.tscn" id="3_ev4ff"]
 [ext_resource type="Texture2D" uid="uid://bgvw8rjklj7u2" path="res://Assets/textures/PrototypeTextures/BlackGrid1.tres" id="3_uda3f"]
 

@@ -36,17 +36,13 @@ extends PlayerController
 @export var canRespawn : bool = true
 
 # Private variables
-var _speed : float = 0.0
-var _movement_velocity : Vector3 = Vector3.ZERO
 var _sprint_modifier : float = 0.0
 var _crouch_modifier : float = 0.0
 var _input_dir : Vector2 = Vector2.ZERO
-var _current_fall_velocity : float
 var _previous_velocity : Vector3
+var _current_fall_velocity : float = 0.0
 
 func _ready() -> void: # This function is called when the object this script is attached to is instantiated during play
-	# set _speed to the default
-	_speed = default_speed
 	_sprint_modifier = sprint_speed
 	
 func _physics_process(delta) -> void: # This function is called every frame
@@ -57,33 +53,31 @@ func _physics_process(delta) -> void: # This function is called every frame
 	move_and_slide()
 	step_handler.handle_step_climbing()
 	# Ensure the shapecast updates its collision info
-	crouch_check.force_shapecast_update() 
-	if crouch_check.is_colliding():
-		for i in range(crouch_check.get_collision_count()):
-			var collision_object = crouch_check.get_collider(i)
-			var collision_point = crouch_check.get_collision_point(i)
-			var collision_normal = crouch_check.get_collision_normal(i)
-			# You can now use the collision_object (e.g., check its name, call a function, etc.)
-			print("Collider name: ", collision_object.name)
-			print("Collision point: ", collision_point)
-			print("Collision normal: ", collision_normal)
+	#crouch_check.force_shapecast_update() 
+	if debug:
+		if crouch_check.is_colliding():
+			for i in range(crouch_check.get_collision_count()):
+				var collision_object = crouch_check.get_collider(i)
+				var collision_point = crouch_check.get_collision_point(i)
+				var collision_normal = crouch_check.get_collision_normal(i)
+				# You can now use the collision_object (e.g., check its name, call a function, etc.)
+				print("Collider name: ", collision_object.name)
+				print("Collision point: ", collision_point)
+				print("Collision normal: ", collision_normal)
 
 func update_rotation(rotation_input) -> void:
 	global_transform.basis = Basis.from_euler(rotation_input)
 
 func do_movement() -> void: # Get the input direction and handle the movement/deceleration.
-	var _speed_modifier = _sprint_modifier + _crouch_modifier
-	_speed = default_speed + _speed_modifier
-	# Get the input direction and handle the movement/deceleration.
+	var speed := default_speed + _sprint_modifier + _crouch_modifier
 	_input_dir = Input.get_vector("move_left", "move_right", "move_forward", "move_back")
-	var current_velocity = Vector2(_movement_velocity.x, _movement_velocity.z)
+	var current_velocity := Vector2(velocity.x, velocity.z)   # was _movement_velocity
 	var direction = (transform.basis * Vector3(_input_dir.x, 0, _input_dir.y)).normalized()
 	if direction:
-		current_velocity = lerp(current_velocity, Vector2(direction.x, direction.z) * _speed, acceleration)
+		current_velocity = current_velocity.lerp(Vector2(direction.x, direction.z) * speed, acceleration)
 	else:
 		current_velocity = current_velocity.move_toward(Vector2.ZERO, deceleration)
-	_movement_velocity = Vector3(current_velocity.x, velocity.y, current_velocity.y)
-	velocity = _movement_velocity
+	velocity = Vector3(current_velocity.x, velocity.y, current_velocity.y)
 
 func get_input_direction() -> Vector2:
 	return _input_dir
@@ -109,12 +103,9 @@ func jump() -> void: # Handle jump.
 	velocity.y += jump_velocity
 
 func check_fall_speed() -> bool:
-	if _current_fall_velocity < fall_velocity_threshold:
-		_current_fall_velocity = 0.0
-		return true
-	else:
-		_current_fall_velocity = 0.0
-		return false
+	var hard_landing := _current_fall_velocity < fall_velocity_threshold
+	_current_fall_velocity = 0.0
+	return hard_landing
 
 # DAMAGE AND COLLISION
 func take_dmg(dmg) -> void: # Simple function to allow player to take damage when hit
